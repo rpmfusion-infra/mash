@@ -9,8 +9,13 @@ License:        GPLv2
 URL:            https://pagure.io/mash
 Source0:        http://fedorahosted.org/releases/m/a/mash/%{name}-%{version}.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-Requires:       yum, createrepo, koji
+Requires:       yum, koji
 Requires:       python2-multilib
+%if 0%{?rhel} >= 6 || 0%{?fedora}
+Requires:       %{_bindir}/createrepo_c
+%else
+Requires:       createrepo
+%endif
 Conflicts:	pungi < 1.0.0
 BuildRequires:  python-devel
 BuildArch:      noarch
