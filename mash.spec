@@ -1,7 +1,7 @@
 %{!?python_sitelib: %define python_sitelib %(%{__python} -c "from distutils.sysconfig import get_python_lib; print get_python_lib()")}
 
 Name:           mash
-Version:        0.6.19
+Version:        0.6.20
 Release:        1%{?dist}
 Summary:        Koji buildsystem to yum repository converter
 Group:          Development/Tools
@@ -44,6 +44,9 @@ rm -rf $RPM_BUILD_ROOT
 /var/cache/mash
 
 %changelog
+* Tue Feb 06 2018 Nicolas Chauvet <kwizart@gmail.com> - 0.6.20-1
+- Update to 0.6.20
+
 * Thu Sep 24 2015 Till Maas <opensource@till.name> - 0.6.19-1
 - Use Fedora 24 key for Rawhide
 - Update URL in SPEC
