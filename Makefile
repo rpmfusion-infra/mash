@@ -19,7 +19,7 @@ tag:
 
 archive: tag clean
 	@rm -rf ${PKGNAME}-$(VERSION)/
-	@python setup.py sdist > /dev/null
+	@python3 setup.py sdist > /dev/null
 	@echo "The archive is in dist/${PKGNAME}-$(VERSION).tar.gz"
 
 srpm: archive

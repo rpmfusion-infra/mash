@@ -1,7 +1,5 @@
-%{!?python_sitelib: %define python_sitelib %(%{__python} -c "from distutils.sysconfig import get_python_lib; print get_python_lib()")}
-
 Name:           mash
-Version:        0.6.20
+Version:        0.6.21
 Release:        1%{?dist}
 Summary:        Koji buildsystem to yum repository converter
 Group:          Development/Tools
@@ -9,15 +7,15 @@ License:        GPLv2
 URL:            https://pagure.io/mash
 Source0:        http://fedorahosted.org/releases/m/a/mash/%{name}-%{version}.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-Requires:       yum, koji
-Requires:       python2-multilib
+Requires:       koji
+Requires:       python3-multilib
 %if 0%{?rhel} >= 6 || 0%{?fedora}
 Requires:       %{_bindir}/createrepo_c
 %else
 Requires:       createrepo
 %endif
 Conflicts:	pungi < 1.0.0
-BuildRequires:  python-devel
+BuildRequires:  python3-devel
 BuildArch:      noarch
 
 %description
@@ -29,22 +27,23 @@ any multlib RPMs that are necessary.
 %setup -q
 
 %build
-%{__python} setup.py build
+%{__python3} setup.py build
 
 %install
-rm -rf $RPM_BUILD_ROOT
-%{__python} setup.py install -O1 --skip-build --root $RPM_BUILD_ROOT
+%{__python3} setup.py install -O1 --skip-build --root %{buildroot}
 
-mv $RPM_BUILD_ROOT/%{_bindir}/mash.py $RPM_BUILD_ROOT/%{_bindir}/mash
-mkdir -p $RPM_BUILD_ROOT/var/cache/mash
-%clean
-rm -rf $RPM_BUILD_ROOT
+mv %{buildroot}/%{_bindir}/mash.py %{buildroot}/%{_bindir}/mash
+mkdir -p %{buildroot}/var/cache/mash
+
+sed -i -e 's|python|python3|' %{buildroot}%{_datadir}/%{name}/spam-o-matic
+
 
 %files
 %defattr(-,root,root,-)
 %doc AUTHORS ChangeLog COPYING README TODO
+
 %config(noreplace) %{_sysconfdir}/mash
-%{python_sitelib}/mash*
+%{python3_sitelib}/mash*
 %{_bindir}/*
 %{_datadir}/mash
 /var/cache/mash
